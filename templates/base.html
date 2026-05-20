@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Synapse EduCare — CMAE Fraiburgo/SC</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <style type="text/tailwindcss">
+            @theme {
+                --color-primary: #9e326d;
+                --color-primary-hover: #bd4b87;
+                --color-secondary: #1A1C2E;
+                --color-surface: #F8F9FA;
+                --color-surface-dim: #e8d5db;
+                
+                --font-sans: "Inter", sans-serif;
+                
+                --radius-sm: 0.25rem;
+                --radius-md: 0.5rem; /* 8px for standard elements */
+                --radius-lg: 1rem; /* 16px for large containers */
+                
+                --shadow-level-1: 0 4px 10px rgba(0, 0, 0, 0.15);
+                --shadow-level-2: 0 10px 25px rgba(0, 0, 0, 0.25);
+            }
+        </style>
+        {% block 'head' %}
+        {% endblock 'head' %}
+    </head>
+    <body class="bg-surface text-secondary font-sans antialiased">
+        {% block 'body' %}
+        {% endblock 'body' %}
+    </body>
+</html>

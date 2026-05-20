@@ -1,0 +1,475 @@
+[
+  {
+    "model": "usuarios.pacientes",
+    "pk": 1,
+    "fields": {
+      "nome": "Lucas Henrique Ferreira",
+      "descricao": "Aluno encaminhado pela professora titular por dificuldades de leitura e escrita.",
+      "foto": "fotos/default.jpg",
+      "ativo": true,
+      "telefone": "49999990001",
+      "cpf": "111.222.333-01",
+      "data_nascimento": "2016-03-15",
+      "escola_origem": "EMEF João XXIII",
+      "responsavel_legal": "Maria de Fátima Ferreira",
+      "etapa_ensino": "fundamental_inicial"
+    }
+  },
+  {
+    "model": "usuarios.pacientes",
+    "pk": 2,
+    "fields": {
+      "nome": "Ana Clara Sousa",
+      "descricao": "Suspeita de TDAH. Encaminhada pela coordenação pedagógica.",
+      "foto": "fotos/default.jpg",
+      "ativo": true,
+      "telefone": "49999990002",
+      "cpf": "111.222.333-02",
+      "data_nascimento": "2017-07-22",
+      "escola_origem": "EMEI Pequenos Exploradores",
+      "responsavel_legal": "Joana Sousa",
+      "etapa_ensino": "educacao_infantil"
+    }
+  },
+  {
+    "model": "usuarios.pacientes",
+    "pk": 3,
+    "fields": {
+      "nome": "Pedro Augusto Lima",
+      "descricao": "Dificuldades de comunicação oral. Encaminhado pela fonoaudióloga da escola.",
+      "foto": "fotos/default.jpg",
+      "ativo": true,
+      "telefone": "49999990003",
+      "cpf": "111.222.333-03",
+      "data_nascimento": "2015-11-08",
+      "escola_origem": "EMEF Monteiro Lobato",
+      "responsavel_legal": "Roberto Lima",
+      "etapa_ensino": "fundamental_inicial"
+    }
+  },
+  {
+    "model": "usuarios.pacientes",
+    "pk": 4,
+    "fields": {
+      "nome": "Isabela Cristina Ramos",
+      "descricao": "Aluna com laudo de TEA (Transtorno do Espectro Autista). Acompanhamento pelo AEE.",
+      "foto": "fotos/default.jpg",
+      "ativo": true,
+      "telefone": "49999990004",
+      "cpf": "111.222.333-04",
+      "data_nascimento": "2014-05-30",
+      "escola_origem": "EMEF Santos Dumont",
+      "responsavel_legal": "Claudia Ramos",
+      "etapa_ensino": "fundamental_inicial"
+    }
+  },
+  {
+    "model": "usuarios.pacientes",
+    "pk": 5,
+    "fields": {
+      "nome": "Gabriel Matos Oliveira",
+      "descricao": "Baixo rendimento escolar e queixas de agressividade. Situação socioeconômica vulnerável.",
+      "foto": "fotos/default.jpg",
+      "ativo": true,
+      "telefone": "49999990005",
+      "cpf": "111.222.333-05",
+      "data_nascimento": "2013-09-18",
+      "escola_origem": "EMEF Pe. Anchieta",
+      "responsavel_legal": "Sandra Oliveira",
+      "etapa_ensino": "fundamental_final"
+    }
+  },
+  {
+    "model": "usuarios.pacientes",
+    "pk": 6,
+    "fields": {
+      "nome": "Sofia Beatriz Cardoso",
+      "descricao": "Déficit de atenção. Encaminhada pelo psiquiatra infantil para acompanhamento psicopedagógico.",
+      "foto": "fotos/default.jpg",
+      "ativo": true,
+      "telefone": "49999990006",
+      "cpf": "111.222.333-06",
+      "data_nascimento": "2018-01-10",
+      "escola_origem": "EMEI Mundo Encantado",
+      "responsavel_legal": "Paulo Cardoso",
+      "etapa_ensino": "educacao_infantil"
+    }
+  },
+  {
+    "model": "usuarios.pacientes",
+    "pk": 7,
+    "fields": {
+      "nome": "Matheus Vinicius Santos",
+      "descricao": "Atraso no desenvolvimento motor. Em acompanhamento pela terapia ocupacional.",
+      "foto": "fotos/default.jpg",
+      "ativo": true,
+      "telefone": "49999990007",
+      "cpf": "111.222.333-07",
+      "data_nascimento": "2019-04-25",
+      "escola_origem": "EMEI Sol Nascente",
+      "responsavel_legal": "Fernanda Santos",
+      "etapa_ensino": "educacao_infantil"
+    }
+  },
+  {
+    "model": "usuarios.pacientes",
+    "pk": 8,
+    "fields": {
+      "nome": "Leticia Aparecida Gomes",
+      "descricao": "Transtorno de ansiedade identificado. Encaminhada para psicologia e serviço social.",
+      "foto": "fotos/default.jpg",
+      "ativo": true,
+      "telefone": "49999990008",
+      "cpf": "111.222.333-08",
+      "data_nascimento": "2012-12-03",
+      "escola_origem": "EMEF Castro Alves",
+      "responsavel_legal": "Angela Gomes",
+      "etapa_ensino": "fundamental_final"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 1,
+    "fields": {
+      "aluno": 1,
+      "especialidade": "psicopedagogia",
+      "data_entrada_fila": "2026-02-10T08:00:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "media",
+      "justificativa_prioridade": "Aluno com dificuldades severas de leitura e escrita no 3º ano.",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEF João XXIII",
+      "observacoes": "Encaminhado pela professora titular após triagem inicial.",
+      "numero_protocolo": "CMAE-20260210080001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 2,
+    "fields": {
+      "aluno": 2,
+      "especialidade": "psicologia",
+      "data_entrada_fila": "2026-02-15T09:30:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "alta",
+      "justificativa_prioridade": "Comportamento disruptivo em sala com risco de exclusão escolar. Família em situação de vulnerabilidade.",
+      "eh_vulnerabilidade": true,
+      "escola_origem": "EMEI Pequenos Exploradores",
+      "observacoes": "Urgência identificada pela equipe pedagógica e assistência social.",
+      "numero_protocolo": "CMAE-20260215093001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 3,
+    "fields": {
+      "aluno": 3,
+      "especialidade": "fonoaudiologia",
+      "data_entrada_fila": "2026-01-20T10:00:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "media",
+      "justificativa_prioridade": "Dificuldades de articulação que comprometem a comunicação e socialização.",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEF Monteiro Lobato",
+      "observacoes": "Encaminhado com relatório da fonoaudióloga da escola.",
+      "numero_protocolo": "CMAE-20260120100001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 4,
+    "fields": {
+      "aluno": 4,
+      "especialidade": "aee_fundamental",
+      "data_entrada_fila": "2026-03-01T08:00:00+00:00",
+      "data_saida_fila": null,
+      "status": "em_atendimento",
+      "prioridade": "alta",
+      "justificativa_prioridade": "Aluna com TEA com suporte educacional especializado urgente.",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEF Santos Dumont",
+      "observacoes": "Laudo médico anexado. Atendimento iniciado em março.",
+      "numero_protocolo": "CMAE-20260301080001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 5,
+    "fields": {
+      "aluno": 5,
+      "especialidade": "psicologia",
+      "data_entrada_fila": "2026-01-10T14:00:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "media",
+      "justificativa_prioridade": "Queixas de agressividade e baixo rendimento.",
+      "eh_vulnerabilidade": true,
+      "escola_origem": "EMEF Pe. Anchieta",
+      "observacoes": "Família acompanhada pelo CRAS local.",
+      "numero_protocolo": "CMAE-20260110140001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 6,
+    "fields": {
+      "aluno": 5,
+      "especialidade": "servico_social",
+      "data_entrada_fila": "2026-01-10T14:10:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "media",
+      "justificativa_prioridade": "Situação socioeconômica vulnerável. Apoio familiar necessário.",
+      "eh_vulnerabilidade": true,
+      "escola_origem": "EMEF Pe. Anchieta",
+      "observacoes": "Encaminhamento conjunto com psicologia.",
+      "numero_protocolo": "CMAE-20260110141001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 7,
+    "fields": {
+      "aluno": 6,
+      "especialidade": "psicopedagogia",
+      "data_entrada_fila": "2026-03-05T09:00:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "baixa",
+      "justificativa_prioridade": "",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEI Mundo Encantado",
+      "observacoes": "Encaminhada pelo psiquiatra infantil para avaliação psicopedagógica.",
+      "numero_protocolo": "CMAE-20260305090001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 8,
+    "fields": {
+      "aluno": 7,
+      "especialidade": "terapia_ocupacional",
+      "data_entrada_fila": "2026-02-20T10:00:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "baixa",
+      "justificativa_prioridade": "",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEI Sol Nascente",
+      "observacoes": "Atraso motor identificado na triagem da Estimulação Precoce.",
+      "numero_protocolo": "CMAE-20260220100001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 9,
+    "fields": {
+      "aluno": 7,
+      "especialidade": "estimulacao_precoce",
+      "data_entrada_fila": "2026-02-20T10:05:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "baixa",
+      "justificativa_prioridade": "",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEI Sol Nascente",
+      "observacoes": "Encaminhado para Estimulação Precoce em conjunto com TO.",
+      "numero_protocolo": "CMAE-20260220100501"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 10,
+    "fields": {
+      "aluno": 8,
+      "especialidade": "psicologia",
+      "data_entrada_fila": "2026-03-10T11:00:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "baixa",
+      "justificativa_prioridade": "",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEF Castro Alves",
+      "observacoes": "Transtorno de ansiedade com impacto no rendimento escolar.",
+      "numero_protocolo": "CMAE-20260310110001"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 11,
+    "fields": {
+      "aluno": 8,
+      "especialidade": "servico_social",
+      "data_entrada_fila": "2026-03-10T11:05:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "baixa",
+      "justificativa_prioridade": "",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEF Castro Alves",
+      "observacoes": "Acompanhamento familiar solicitado pela escola.",
+      "numero_protocolo": "CMAE-20260310110501"
+    }
+  },
+  {
+    "model": "fila.filaespera",
+    "pk": 12,
+    "fields": {
+      "aluno": 3,
+      "especialidade": "psicologia",
+      "data_entrada_fila": "2026-03-15T14:00:00+00:00",
+      "data_saida_fila": null,
+      "status": "aguardando",
+      "prioridade": "baixa",
+      "justificativa_prioridade": "",
+      "eh_vulnerabilidade": false,
+      "escola_origem": "EMEF Monteiro Lobato",
+      "observacoes": "Encaminhamento secundário após avaliação de fonoaudiologia.",
+      "numero_protocolo": "CMAE-20260315140001"
+    }
+  },
+  {
+    "model": "consultas.gravacoes",
+    "pk": 1,
+    "fields": {
+      "video": "gravacoes/sessao_demo_1.mp3",
+      "data": "2026-03-05T10:00:00+00:00",
+      "transcrever": false,
+      "paciente": 1,
+      "humor": 3,
+      "transcricao": "Sessão de psicopedagogia com Lucas. O aluno apresentou dificuldade em reconhecer sílabas complexas. Foram realizadas atividades de consciência fonológica com uso de material concreto. Lucas demonstrou boa receptividade às atividades lúdicas, porém dispersou atenção nos momentos de atividade escrita. Objetivo para próxima sessão: trabalhar sequência silábica com apoio visual.",
+      "resumo": [
+        "Objetivos trabalhados: reconhecimento de sílabas complexas e consciência fonológica",
+        "Atividades: material concreto, jogos lúdicos de consciência fonológica",
+        "Resposta do aluno: boa receptividade às atividades lúdicas, dispersão na atividade escrita",
+        "Indicador de progresso: Estável — sem regressão, ganhos pontuais observados",
+        "Próxima sessão: trabalhar sequência silábica com apoio visual"
+      ],
+      "segmentos": [],
+      "especialidade": "psicopedagogia",
+      "tipo_atendimento": "atendimento_continuo",
+      "indicador_progresso": "estavel",
+      "objetivos_sessao": "Trabalhar reconhecimento de sílabas complexas e ampliar consciência fonológica.",
+      "atividades_realizadas": "Atividades de consciência fonológica com material concreto. Jogos de associação fonema-grafema.",
+      "resposta_do_aluno": "Boa receptividade às atividades lúdicas. Apresentou dispersão durante atividade escrita, necessitando de redirecionamento frequente.",
+      "objetivos_proxima_sessao": "Trabalhar sequência silábica com apoio visual. Ampliar tempo de concentração em atividades escritas.",
+      "ia_revisada_pelo_profissional": true
+    }
+  },
+  {
+    "model": "consultas.gravacoes",
+    "pk": 2,
+    "fields": {
+      "video": "gravacoes/sessao_demo_2.mp3",
+      "data": "2026-03-10T14:00:00+00:00",
+      "transcrever": false,
+      "paciente": 3,
+      "humor": 4,
+      "transcricao": "Sessão de fonoaudiologia com Pedro. Foram realizados exercícios de articulação com foco no fonema /r/ em posição intervocálica. Pedro demonstrou evolução positiva em relação à sessão anterior, conseguindo produzir o fonema em palavras isoladas com maior precisão. A família relatou que ele tem praticado os exercícios em casa. Propõe-se avançar para frases curtas na próxima sessão.",
+      "resumo": [
+        "Objetivos: articulação do fonema /r/ em posição intervocálica",
+        "Atividades: exercícios articulatórios com espelho e pistas visuais",
+        "Resposta do aluno: evolução positiva, produção do fonema em palavras isoladas com maior precisão",
+        "Família engajada com exercícios domiciliares",
+        "Próxima sessão: ampliar para frases curtas"
+      ],
+      "segmentos": [],
+      "especialidade": "fonoaudiologia",
+      "tipo_atendimento": "atendimento_continuo",
+      "indicador_progresso": "evolucao_positiva",
+      "objetivos_sessao": "Trabalhar articulação do fonema /r/ em posição intervocálica.",
+      "atividades_realizadas": "Exercícios articulatórios com espelho, pistas visuais e auditivas. Repetição de palavras-alvo.",
+      "resposta_do_aluno": "Evolução positiva. Produção do fonema em palavras isoladas com maior precisão que na sessão anterior. Família relata prática domiciliar.",
+      "objetivos_proxima_sessao": "Ampliar produção do fonema para frases curtas. Generalizar para contexto de leitura em voz alta.",
+      "ia_revisada_pelo_profissional": true
+    }
+  },
+  {
+    "model": "consultas.gravacoes",
+    "pk": 3,
+    "fields": {
+      "video": "gravacoes/sessao_demo_3.mp3",
+      "data": "2026-03-12T09:00:00+00:00",
+      "transcrever": false,
+      "paciente": 4,
+      "humor": 3,
+      "transcricao": "Sessão de AEE com Isabela. A aluna participou de atividades de comunicação alternativa e aumentativa. Foram utilizadas pranchas de comunicação com símbolos PECS. Isabela demonstrou interesse pelas atividades visuais e respondeu a comandos simples com apoio. Apresentou comportamento estereotipado nos primeiros 10 minutos, cessando após adaptação ao ambiente. A professora de apoio relatou progresso na participação das atividades em sala.",
+      "resumo": [
+        "Especialidade: AEE — Ensino Fundamental",
+        "Atividades: comunicação alternativa com pranchas PECS e símbolos visuais",
+        "Resposta: interesse em atividades visuais, resposta a comandos simples com apoio",
+        "Comportamento estereotipado inicial (10 min), cessando após adaptação",
+        "Progresso relatado pela professora de apoio na participação em sala"
+      ],
+      "segmentos": [],
+      "especialidade": "aee_fundamental",
+      "tipo_atendimento": "aee",
+      "indicador_progresso": "evolucao_positiva",
+      "objetivos_sessao": "Ampliar uso de comunicação alternativa e aumentativa com pranchas PECS.",
+      "atividades_realizadas": "Atividades com pranchas de comunicação PECS. Jogos de associação símbolo-objeto. Rotina visual da sessão.",
+      "resposta_do_aluno": "Interesse pelas atividades visuais. Respondeu a comandos simples com apoio físico e gestual. Comportamento estereotipado nos primeiros 10 minutos, cessando após adaptação ao ambiente.",
+      "objetivos_proxima_sessao": "Ampliar o vocabulário funcional nas pranchas. Generalizar o uso de PECS para solicitação de itens preferidos.",
+      "ia_revisada_pelo_profissional": false
+    }
+  },
+  {
+    "model": "consultas.gravacoes",
+    "pk": 4,
+    "fields": {
+      "video": "gravacoes/sessao_demo_4.mp3",
+      "data": "2026-03-18T11:00:00+00:00",
+      "transcrever": false,
+      "paciente": 7,
+      "humor": 4,
+      "transcricao": "Sessão de Estimulação Precoce com Matheus. Foram realizadas atividades de integração sensório-motora com foco em coordenação bilateral. A criança demonstrou evolução na organização postural durante as atividades de rolar e arrastar. Matheus se manteve engajado por aproximadamente 20 minutos, tempo superior ao observado nas sessões anteriores. A mãe foi orientada sobre atividades de estimulação em casa.",
+      "resumo": [
+        "Estimulação Precoce — foco em integração sensório-motora",
+        "Atividades: rolar, arrastar, coordenação bilateral",
+        "Resposta: evolução na organização postural, engajamento por 20 minutos",
+        "Orientação familiar realizada",
+        "Próxima sessão: iniciar atividades de equilíbrio estático"
+      ],
+      "segmentos": [],
+      "especialidade": "estimulacao_precoce",
+      "tipo_atendimento": "estimulacao_precoce",
+      "indicador_progresso": "evolucao_positiva",
+      "objetivos_sessao": "Trabalhar integração sensório-motora e coordenação bilateral.",
+      "atividades_realizadas": "Atividades de rolar em superfícies variadas, arrastar e engatinhar. Jogos de coordenação bilateral com bola.",
+      "resposta_do_aluno": "Evolução na organização postural durante rolar e arrastar. Engajamento de 20 minutos, superior às sessões anteriores. Boa tolerância ao contato com diferentes texturas.",
+      "objetivos_proxima_sessao": "Iniciar atividades de equilíbrio estático. Ampliar variedade de texturas e estímulos proprioceptivos.",
+      "ia_revisada_pelo_profissional": false
+    }
+  },
+  {
+    "model": "consultas.gravacoes",
+    "pk": 5,
+    "fields": {
+      "video": "gravacoes/sessao_demo_5.mp3",
+      "data": "2026-03-20T15:00:00+00:00",
+      "transcrever": false,
+      "paciente": 5,
+      "humor": 2,
+      "transcricao": "Sessão de psicologia com Gabriel. O aluno chegou agitado e relatou conflito com colega na escola. Foram trabalhadas estratégias de regulação emocional com uso de cartões de emoções. Gabriel identificou a emoção de raiva e verbalizou que 'fica bravo quando é excluído das brincadeiras'. A profissional acolheu a fala e trabalhou estratégias de enfrentamento. Encaminhamento para reunião com família está previsto.",
+      "resumo": [
+        "Psicologia — regulação emocional",
+        "Aluno relatou conflito escolar e sentimento de exclusão",
+        "Atividade: cartões de emoções, identificação e nomeação da raiva",
+        "Aluno verbalizou causa do comportamento: exclusão nas brincadeiras",
+        "Estratégias de enfrentamento trabalhadas",
+        "Próximo passo: reunião com família agendada"
+      ],
+      "segmentos": [],
+      "especialidade": "psicologia",
+      "tipo_atendimento": "atendimento_continuo",
+      "indicador_progresso": "estavel",
+      "objetivos_sessao": "Trabalhar regulação emocional e estratégias de enfrentamento de conflitos.",
+      "atividades_realizadas": "Uso de cartões de emoções para identificação e nomeação. Conversa terapêutica sobre o conflito relatado.",
+      "resposta_do_aluno": "Chegou agitado. Após acolhimento, verbalizou o conflito e identificou a emoção de raiva. Demonstrou insight sobre a causa do comportamento ('fico bravo quando sou excluído das brincadeiras').",
+      "objetivos_proxima_sessao": "Ampliar repertório de estratégias de enfrentamento. Realizar reunião com a família.",
+      "ia_revisada_pelo_profissional": false
+    }
+  }
+]

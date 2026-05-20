@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'body' %}
+<div class="min-h-screen flex bg-surface">
+
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-200 flex flex-col shrink-0">
+        <div class="px-4 py-5 border-b border-gray-200">
+            <a href="{% url 'pacientes' %}">
+                <img src="{% static 'logo.png' %}" alt="Synapse EduCare" class="h-10 w-auto mb-1">
+            </a>
+            <p class="text-xs text-gray-500 leading-tight">Synapse EduCare<br>CMAE Fraiburgo/SC</p>
+        </div>
+        <nav class="flex-1 px-3 py-4 space-y-1">
+            <a href="{% url 'dashboard_cmae' %}"
+               class="flex items-center gap-x-2.5 rounded-md bg-surface-dim px-3 py-2 text-sm font-semibold text-primary">
+                <span>🏠</span> Dashboard
+            </a>
+            <a href="{% url 'pacientes' %}"
+               class="flex items-center gap-x-2.5 rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                <span>👥</span> Alunos
+            </a>
+            <a href="{% url 'fila_lista' %}"
+               class="flex items-center gap-x-2.5 rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                <span>📋</span> Fila de Espera
+            </a>
+            <div class="flex items-center gap-x-2.5 rounded-md px-3 py-2 text-sm font-medium text-gray-400 cursor-not-allowed">
+                <span>📅</span> Sessões <span class="ml-auto text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">em breve</span>
+            </div>
+            <div class="flex items-center gap-x-2.5 rounded-md px-3 py-2 text-sm font-medium text-gray-400">
+                <span>🤖</span>
+                <span class="text-xs">IA Synapse<br><span class="text-gray-400">Selecione um aluno primeiro</span></span>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="flex-1 overflow-auto">
+        <header class="bg-white border-b border-gray-200 px-6 py-4">
+            <h1 class="text-xl font-bold text-gray-900">Dashboard</h1>
+            <p class="text-sm text-gray-500">Centro Municipal de Atendimento Especializado — Fraiburgo/SC</p>
+        </header>
+
+        <div class="px-6 py-6 max-w-6xl">
+
+            <!-- Cards de métricas -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+                <div class="bg-white rounded-lg border border-gray-200 shadow-level-1 p-5">
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Alunos Ativos</p>
+                    <p class="mt-2 text-3xl font-bold text-primary">{{ total_alunos }}</p>
+                    <a href="{% url 'pacientes' %}" class="mt-2 block text-xs text-primary-hover hover:underline transition-all">Ver todos →</a>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 shadow-level-1 p-5">
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Aguardando na Fila</p>
+                    <p class="mt-2 text-3xl font-bold text-amber-500">{{ total_fila }}</p>
+                    <a href="{% url 'fila_lista' %}" class="mt-2 block text-xs text-amber-500 hover:underline">Ver fila →</a>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 shadow-level-1 p-5">
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Sessões esta Semana</p>
+                    <p class="mt-2 text-3xl font-bold text-green-600">{{ sessoes_semana }}</p>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 shadow-level-1 p-5">
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Especialidades com Maior Demanda</p>
+                    <div class="mt-2 space-y-1">
+                        {% for item in fila_por_especialidade|slice:":3" %}
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-gray-700 truncate">{{ item.especialidade|title }}</span>
+                            <span class="font-bold text-gray-900 ml-2">{{ item.total }}</span>
+                        </div>
+                        {% empty %}
+                        <p class="text-xs text-gray-400">Nenhuma demanda</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+                <!-- Fila por Especialidade -->
+                <div class="bg-white rounded-lg border border-gray-200 shadow-level-1 p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-base font-semibold text-gray-900">Fila por Especialidade</h2>
+                        <a href="{% url 'fila_lista' %}" class="text-xs text-primary hover:underline transition-colors">Ver fila →</a>
+                    </div>
+                    <div class="space-y-3">
+                        {% for item in fila_por_especialidade %}
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span class="text-gray-700">{{ item.especialidade|title }}</span>
+                                <span class="font-semibold text-gray-900">{{ item.total }}</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full"
+                                     style="width: {% widthratio item.total max_fila 100 %}%"></div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-sm text-gray-400 py-4 text-center">Nenhum aluno na fila no momento.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Últimas Sessões Registradas -->
+                <div class="bg-white rounded-lg border border-gray-200 shadow-level-1 p-5">
+                    <h2 class="text-base font-semibold text-gray-900 mb-4">Últimas Sessões Registradas</h2>
+                    <table class="min-w-full text-sm">
+                        <thead>
+                            <tr class="text-xs font-semibold text-gray-500 uppercase tracking-wide border-b border-gray-100">
+                                <th class="pb-2 text-left">Aluno</th>
+                                <th class="pb-2 text-left">Especialidade</th>
+                                <th class="pb-2 text-left">Data</th>
+                                <th class="pb-2 text-left">Progresso</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-50">
+                            {% for sessao in ultimas_sessoes %}
+                            <tr>
+                                <td class="py-2 font-medium text-gray-900">
+                                    <a href="{% url 'gravacao' sessao.id %}" class="hover:text-primary transition-colors">
+                                        {{ sessao.paciente.nome }}
+                                    </a>
+                                </td>
+                                <td class="py-2 text-gray-600">
+                                    {{ sessao.get_especialidade_display|default:"—" }}
+                                </td>
+                                <td class="py-2 text-gray-500 whitespace-nowrap">
+                                    {{ sessao.data|date:"d/m/Y" }}
+                                </td>
+                                <td class="py-2">
+                                    {% if sessao.indicador_progresso %}
+                                    <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium
+                                        {% if sessao.indicador_progresso == 'evolucao_positiva' %}bg-green-100 text-green-800
+                                        {% elif sessao.indicador_progresso == 'estavel' %}bg-blue-100 text-blue-800
+                                        {% elif sessao.indicador_progresso == 'regressao' %}bg-red-100 text-red-800
+                                        {% else %}bg-gray-100 text-gray-600{% endif %}">
+                                        {{ sessao.get_indicador_progresso_display }}
+                                    </span>
+                                    {% else %}
+                                    <span class="text-gray-300">—</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="py-4 text-center text-gray-400">
+                                    Nenhuma sessão registrada ainda.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock 'body' %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'body' %}
+<div class="min-h-screen bg-surface">
+    <header class="bg-white border-b border-gray-200 px-4 py-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-x-4">
+                <a href="{% url 'pacientes' %}"><img src="{% static 'logo.png' %}" alt="Synapse EduCare" class="h-10 w-auto"></a>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-900">Adicionar à Fila de Espera</h1>
+                    <p class="text-xs text-gray-500">Synapse EduCare — CMAE Fraiburgo/SC</p>
+                </div>
+            </div>
+            <a href="{% url 'fila_lista' %}" class="text-sm text-gray-500 hover:text-gray-700">← Voltar</a>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <form action="{% url 'fila_adicionar' %}" method="POST">
+            {% csrf_token %}
+
+            <!-- Bloco 1: Seleção de Aluno -->
+            <div class="bg-white rounded-lg border border-gray-200 shadow-level-1 p-6 mb-6">
+                <h2 class="text-base font-semibold text-gray-900 mb-4">Dados do Aluno</h2>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Aluno <span class="text-red-500">*</span></label>
+                    <select name="aluno_id" required id="select-aluno"
+                            class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-2 focus:outline-primary">
+                        <option value="">Selecione o aluno...</option>
+                        {% for aluno in alunos %}
+                        <option value="{{ aluno.id }}"
+                                data-escola="{{ aluno.escola_origem }}"
+                                data-responsavel="{{ aluno.responsavel_legal }}">
+                            {{ aluno.nome }}{% if aluno.escola_origem %} — {{ aluno.escola_origem }}{% endif %}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Bloco 2: Dados do Encaminhamento -->
+            <div class="bg-white rounded-lg border border-gray-200 shadow-level-1 p-6 mb-6">
+                <h2 class="text-base font-semibold text-gray-900 mb-4">Dados do Encaminhamento</h2>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Especialidade Solicitada <span class="text-red-500">*</span></label>
+                        <select name="especialidade" required
+                                class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-2 focus:outline-primary">
+                            <option value="">Selecione...</option>
+                            {% for valor, label in especialidades %}
+                            <option value="{{ valor }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Prioridade <span class="text-red-500">*</span></label>
+                        <select name="prioridade" required id="select-prioridade"
+                                class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-2 focus:outline-primary">
+                            {% for valor, label in prioridades %}
+                            <option value="{{ valor }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Justificativa — visível apenas se prioridade != baixa -->
+                <div id="bloco-justificativa" class="mt-4 hidden">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Justificativa da Prioridade</label>
+                    <textarea name="justificativa_prioridade" rows="3"
+                              placeholder="Descreva o motivo da prioridade elevada..."
+                              class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-2 focus:outline-primary"></textarea>
+                </div>
+
+                <div class="mt-4">
+                    <label class="flex items-center gap-x-2 cursor-pointer">
+                        <input type="checkbox" name="eh_vulnerabilidade"
+                               class="rounded border-gray-300 text-primary focus:ring-indigo-600">
+                        <span class="text-sm text-gray-700">⚠️ Situação de Vulnerabilidade Social</span>
+                    </label>
+                </div>
+
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Escola de Origem</label>
+                    <input type="text" name="escola_origem" id="input-escola"
+                           placeholder="Nome da escola..."
+                           class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-2 focus:outline-primary">
+                </div>
+
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Observações do Encaminhamento</label>
+                    <textarea name="observacoes" rows="3"
+                              placeholder="Informações relevantes sobre o encaminhamento..."
+                              class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-2 focus:outline-primary"></textarea>
+                </div>
+            </div>
+
+            <!-- Botões -->
+            <div class="flex items-center justify-end gap-x-3">
+                <a href="{% url 'fila_lista' %}"
+                   class="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    Cancelar
+                </a>
+                <button type="submit"
+                        class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-level-1 hover:bg-primary">
+                    Adicionar à Fila
+                </button>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script>
+    // Exibe justificativa quando prioridade não é baixa
+    const selectPrioridade = document.getElementById('select-prioridade');
+    const blocoJustificativa = document.getElementById('bloco-justificativa');
+
+    function toggleJustificativa() {
+        if (selectPrioridade.value !== 'baixa') {
+            blocoJustificativa.classList.remove('hidden');
+        } else {
+            blocoJustificativa.classList.add('hidden');
+        }
+    }
+    selectPrioridade.addEventListener('change', toggleJustificativa);
+
+    // Preenche escola_origem automaticamente ao selecionar aluno
+    const selectAluno = document.getElementById('select-aluno');
+    const inputEscola = document.getElementById('input-escola');
+
+    selectAluno.addEventListener('change', function() {
+        const option = this.options[this.selectedIndex];
+        const escola = option.getAttribute('data-escola');
+        if (escola) inputEscola.value = escola;
+    });
+</script>
+{% endblock 'body' %}
